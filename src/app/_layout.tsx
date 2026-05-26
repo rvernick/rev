@@ -1,11 +1,13 @@
+import '@/global.css';
+
 import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import { Drawer } from 'expo-router/drawer';
 import { SymbolView } from 'expo-symbols';
+import React from 'react';
 import { ColorValue, useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { Colors } from '@/constants/theme';
-import React from 'react';
 
 type DrawerIconProps = { color: ColorValue; focused: boolean };
 
@@ -31,8 +33,11 @@ export default function DrawerLayout() {
       <Drawer
         screenOptions={{
           drawerType: 'front',
-        }}
-      >
+          drawerStyle: {
+            borderTopRightRadius: 0,
+            borderBottomRightRadius: 0,
+          },
+        }}>
         <Drawer.Screen
           name="index"
           options={{
