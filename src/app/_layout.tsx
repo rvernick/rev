@@ -7,7 +7,7 @@ import React from 'react';
 import { ColorValue, useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import { Colors } from '@/constants/theme';
+import { SearchHeader } from '@/components/search-header';
 
 type DrawerIconProps = { color: ColorValue; focused: boolean };
 
@@ -25,7 +25,6 @@ function makeIcon(sfSymbol: string, androidSymbol: string) {
 export default function DrawerLayout() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
-  const colors = isDark ? Colors.dark : Colors.light;
 
   return (
     <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
@@ -37,6 +36,9 @@ export default function DrawerLayout() {
             borderTopRightRadius: 0,
             borderBottomRightRadius: 0,
           },
+          header: ({ navigation }) => (
+            <SearchHeader onMenuPress={() => navigation.toggleDrawer()} />
+          ),
         }}>
         <Drawer.Screen
           name="index"
